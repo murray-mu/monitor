@@ -1,0 +1,16 @@
+services:
+  monitor:
+    build: .
+    image: webcam-monitor:latest
+    container_name: webcam-monitor
+    ports:
+      - "8000:8000"
+    devices:
+      - "/dev/video0:/dev/video0"
+    environment:
+      MONITOR_MAX_FPS: "15"
+      MONITOR_JPEG_QUALITY: "80"
+      # MONITOR_TOKEN: "change-me"
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped

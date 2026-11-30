@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#070d17">
+  <title>视野 · 摄像头监控</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070d17'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%232dd4bf' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%232dd4bf'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-text">
+        <strong>视野</strong>
+        <small>WebCam Monitor</small>
+      </span>
+    </a>
+    <div class="topbar-right">
+      <span id="clock" class="clock">--:--:--</span>
+      <span id="conn-pill" class="pill pill-warn"><i class="dot"></i>连接中</span>
+      <a class="icon-btn" href="/logout" title="退出登录">⏻</a>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="stage card">
+      <div class="video-wrap" id="video-wrap">
+        <img id="stream" alt="摄像头实时画面">
+        <div id="placeholder" class="placeholder">
+          <div class="spinner" aria-hidden="true"></div>
+          <p id="placeholder-text">正在连接摄像头…</p>
+          <p class="placeholder-sub" id="placeholder-sub">首次启动可能需要几秒钟</p>
+        </div>
+        <div class="video-badges">
+          <span class="live"><i></i>LIVE</span>
+          <span id="res-badge" class="badge">--</span>
+          <span id="fps-badge" class="badge">0 FPS</span>
+        </div>
+        <div class="video-footer">
+          <span id="device-name">摄像头</span>
+          <span id="rec-indicator" class="rec hidden"><i></i>录像中 <b id="rec-time">00:00</b></span>
+        </div>
+      </div>
+
+      <div class="device-row">
+        <label for="device-select">摄像头</label>
+        <select id="device-select" aria-label="选择摄像头"></select>
+        <button id="refresh-devices" class="ghost" type="button">↻ 扫描</button>
+        <span id="motion-pill" class="pill">移动侦测 关</span>
+      </div>
+    </section>
+
+    <aside class="side">
+      <section class="card controls">
+        <div class="card-head">
+          <h2>控制台</h2>
+          <span id="server-uptime" class="muted">运行 --</span>
+        </div>
+        <div class="actions">
+          <button id="btn-snapshot" class="action" type="button"><span class="ico">◉</span>截图</button>
+          <button id="btn-record" class="action" type="button"><span class="ico rec-ico">●</span>开始录像</button>
+          <button id="btn-motion" class="action" type="button"><span class="ico">◈</span>移动侦测</button>
+          <button id="btn-sound" class="action" type="button"><span class="ico">♪</span>报警音</button>
+        </div>
+        <p class="hint">快捷键 <kbd>S</kbd> 截图 · <kbd>R</kbd> 录像 · <kbd>M</kbd> 侦测</p>
+        <div class="stat-grid">
+          <div><span>分辨率</span><b id="stat-res">-</b></div>
+          <div><span>实时帧率</span><b id="stat-fps">-</b></div>
+          <div><span>采集后端</span><b id="stat-backend">-</b></div>
+          <div><span>连续运行</span><b id="stat-uptime">-</b></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>移动事件</h2>
+          <button id="clear-events" class="link" type="button">清空</button>
+        </div>
+        <ul id="event-list" class="event-list"><li class="empty">暂无事件</li></ul>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>截图相册</h2>
+          <span id="snap-count" class="count">0</span>
+        </div>
+        <div id="snap-grid" class="thumb-grid"><p class="empty">暂无截图</p></div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>录像文件</h2>
+          <span id="rec-count" class="count">0</span>
+        </div>
+        <ul id="rec-list" class="rec-list"><li class="empty">暂无录像</li></ul>
+      </section>
+
+      <section class="card about">
+        <p>同一局域网内，用手机或另一台电脑打开服务地址即可观看。画面由运行服务的电脑摄像头采集，浏览器只负责显示。</p>
+        <p id="storage-line" class="muted">磁盘 -</p>
+      </section>
+    </aside>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

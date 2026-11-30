@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070d17">
+  <title>登录 · 视野</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070d17'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%232dd4bf' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%232dd4bf'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="login-body">
+  <main class="login-card">
+    <div class="login-brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <div>
+        <h1>视野</h1>
+        <small>WebCam Monitor</small>
+      </div>
+    </div>
+    <p class="login-sub">请输入访问口令以查看监控画面</p>
+    <!--ERROR-->
+    <form method="post" action="/login" class="login-form">
+      <input type="password" name="token" placeholder="访问口令" autocomplete="current-password" autofocus required>
+      <button type="submit">进入监控</button>
+    </form>
+    <p class="login-tip">口令由服务启动时的 <code>MONITOR_TOKEN</code> 环境变量设置</p>
+  </main>
+</body>
+</html>
