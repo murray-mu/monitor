@@ -532,6 +532,9 @@
     $("#clock").textContent = new Date().toLocaleTimeString("zh-CN", { hour12: false });
   }
 
+  // 只读桥接：供独立的客户对话组件复用现有 toast，不改变原有行为。
+  window.MonitorUI = Object.freeze({ toast });
+
   async function init() {
     bindUi();
     $("#btn-sound").classList.toggle("on", state.sound);

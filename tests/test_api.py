@@ -26,6 +26,20 @@ def test_index_page_is_served(client):
     assert "/static/app.js" in response.text
 
 
+def test_index_page_includes_customer_chat(client):
+    response = client.get("/")
+    assert response.status_code == 200
+    assert 'id="chat"' in response.text
+    assert 'id="chat-input"' in response.text
+    assert "/static/chat.js" in response.text
+
+
+def test_chat_script_is_served(client):
+    response = client.get("/static/chat.js")
+    assert response.status_code == 200
+    assert "monitor.chat.v1" in response.text
+
+
 def test_stream_returns_mjpeg_frames(client):
     with client.stream("GET", "/api/stream", params={"device": "demo0", "frames": 2}) as response:
         assert response.status_code == 200

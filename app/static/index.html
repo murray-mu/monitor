@@ -25,32 +25,59 @@
   </header>
 
   <main class="layout">
-    <section class="stage card">
-      <div class="video-wrap" id="video-wrap">
-        <img id="stream" alt="摄像头实时画面">
-        <div id="placeholder" class="placeholder">
-          <div class="spinner" aria-hidden="true"></div>
-          <p id="placeholder-text">正在连接摄像头…</p>
-          <p class="placeholder-sub" id="placeholder-sub">首次启动可能需要几秒钟</p>
+    <div class="primary">
+      <section class="stage card">
+        <div class="video-wrap" id="video-wrap">
+          <img id="stream" alt="摄像头实时画面">
+          <div id="placeholder" class="placeholder">
+            <div class="spinner" aria-hidden="true"></div>
+            <p id="placeholder-text">正在连接摄像头…</p>
+            <p class="placeholder-sub" id="placeholder-sub">首次启动可能需要几秒钟</p>
+          </div>
+          <div class="video-badges">
+            <span class="live"><i></i>LIVE</span>
+            <span id="res-badge" class="badge">--</span>
+            <span id="fps-badge" class="badge">0 FPS</span>
+          </div>
+          <div class="video-footer">
+            <span id="device-name">摄像头</span>
+            <span id="rec-indicator" class="rec hidden"><i></i>录像中 <b id="rec-time">00:00</b></span>
+          </div>
         </div>
-        <div class="video-badges">
-          <span class="live"><i></i>LIVE</span>
-          <span id="res-badge" class="badge">--</span>
-          <span id="fps-badge" class="badge">0 FPS</span>
-        </div>
-        <div class="video-footer">
-          <span id="device-name">摄像头</span>
-          <span id="rec-indicator" class="rec hidden"><i></i>录像中 <b id="rec-time">00:00</b></span>
-        </div>
-      </div>
 
-      <div class="device-row">
-        <label for="device-select">摄像头</label>
-        <select id="device-select" aria-label="选择摄像头"></select>
-        <button id="refresh-devices" class="ghost" type="button">↻ 扫描</button>
-        <span id="motion-pill" class="pill">移动侦测 关</span>
-      </div>
-    </section>
+        <div class="device-row">
+          <label for="device-select">摄像头</label>
+          <select id="device-select" aria-label="选择摄像头"></select>
+          <button id="refresh-devices" class="ghost" type="button">↻ 扫描</button>
+          <span id="motion-pill" class="pill">移动侦测 关</span>
+        </div>
+      </section>
+
+      <section id="chat" class="chat card" aria-labelledby="chat-title">
+        <header class="chat-head">
+          <span class="chat-avatar chat-avatar--customer" aria-hidden="true">客</span>
+          <div class="chat-head-text">
+            <h2 id="chat-title" class="chat-title">客户对话</h2>
+            <p class="chat-sub">本地会话 · 消息仅保存在此浏览器</p>
+          </div>
+        </header>
+
+        <div id="chat-log" class="chat-log" role="log" aria-live="polite"
+             aria-relevant="additions" aria-label="聊天消息" tabindex="0"></div>
+
+        <div class="chat-composer">
+          <label class="sr-only" for="chat-input">输入消息</label>
+          <textarea id="chat-input" class="chat-input" rows="1"
+                    placeholder="输入消息…" aria-describedby="chat-hint"></textarea>
+          <div class="chat-compose-meta">
+            <span id="chat-counter" class="chat-counter" aria-hidden="true">0/500</span>
+            <button id="chat-send" class="chat-send" type="button" disabled>发送</button>
+          </div>
+          <p id="chat-hint" class="sr-only">按 Enter 发送，Shift 加 Enter 换行，单条消息最多 500 个字符</p>
+        </div>
+        <p id="chat-status" class="sr-only" role="status" aria-live="polite"></p>
+      </section>
+    </div>
 
     <aside class="side">
       <section class="card controls">
@@ -106,5 +133,6 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script src="/static/app.js"></script>
+  <script src="/static/chat.js"></script>
 </body>
 </html>
